@@ -16,17 +16,53 @@
   <div class="grid-overlay"></div>
 
   <header>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox">
     <div class="header-center">
       <div class="logo">
         <img src="imagenes/logo BRC TI Group/brc-horizontal-oscuro.png" alt="BRC TI Group">
       </div>
       <nav class="nav-center">
-        <a href="#inicio">Inicio</a>
+        <div class="nav-item">
+          <a href="#nuestras-soluciones" class="nav-dropdown-trigger">
+            Soluciones
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </a>
+          <div class="nav-dropdown">
+           <div class="nav-dropdown-panel">
+            <a href="#contacto" class="nav-dropdown-item">
+              <img class="nav-dropdown-icon" src="imagenes/logo BRC TI Group/brc-isotipo-claro.png" alt="">
+              <span class="nav-dropdown-text">
+                <span class="nav-dropdown-title">BRC Cloud</span>
+                <span class="nav-dropdown-sub">Plataforma modular para tu operación</span>
+              </span>
+            </a>
+            <a href="https://postbuildia.com" target="_blank" rel="noopener" class="nav-dropdown-item">
+              <img class="nav-dropdown-icon" src="imagenes/logo BRC TI Group/postbuild-isotipo.png" alt="">
+              <span class="nav-dropdown-text">
+                <span class="nav-dropdown-title">PostBuild IA</span>
+                <span class="nav-dropdown-sub">IA para la gestión de postventa</span>
+              </span>
+            </a>
+            <a href="https://gestracoo.com" target="_blank" rel="noopener" class="nav-dropdown-item">
+              <img class="nav-dropdown-icon" src="imagenes/logo BRC TI Group/gestracoo-isotipo-512.png" alt="">
+              <span class="nav-dropdown-text">
+                <span class="nav-dropdown-title">GestraCOO</span>
+                <span class="nav-dropdown-sub">Control de gestión en tiempo real</span>
+              </span>
+            </a>
+           </div>
+          </div>
+        </div>
         <a href="#nosotros">Nosotros</a>
         <a href="#soluciones">Qué hacemos</a>
         <a href="#contacto">Contacto</a>
       </nav>
     </div>
+    <label for="nav-toggle" class="hamburger" aria-label="Abrir menú">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
     <a href="#formulario" class="btn-inicio">Hablemos</a>
   </header>
 
@@ -285,6 +321,27 @@
     <span>© 2026 BRC TI Group. Todos los derechos reservados.</span>
   </div>
 </footer>
+
+<script>
+  const navToggle = document.getElementById('nav-toggle');
+  const solucionesTrigger = document.querySelector('.nav-dropdown-trigger');
+  const solucionesItem = solucionesTrigger.closest('.nav-item');
+  const isMobile = function(){ return window.matchMedia('(max-width: 860px)').matches; };
+
+  solucionesTrigger.addEventListener('click', function(e){
+    if (isMobile()){
+      e.preventDefault();
+      solucionesItem.classList.toggle('open');
+    }
+  });
+
+  document.querySelectorAll('.nav-center a:not(.nav-dropdown-trigger)').forEach(function(link){
+    link.addEventListener('click', function(){
+      navToggle.checked = false;
+      solucionesItem.classList.remove('open');
+    });
+  });
+</script>
 
 </body>
 </html>
