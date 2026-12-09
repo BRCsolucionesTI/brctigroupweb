@@ -519,10 +519,16 @@ h1 .accent{
   position:relative;
   z-index:5;
   display:flex;
+  justify-content:space-between;
+  text-align:center;
   gap:clamp(28px, 6vw, 80px);
   padding: 36px clamp(24px, 6vw, 72px) 48px;
   border-top:1px solid var(--line);
   flex-wrap:wrap;
+}
+
+.stat{
+  flex:1;
 }
 
 .stat strong{
@@ -832,12 +838,19 @@ h1 .accent{
 }
 
 .hacemos-num{
-  display:block;
-  font-size:13px;
-  font-weight:600;
-  letter-spacing:0.12em;
-  color:var(--fg-muted);
-  margin-bottom:16px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:rgba(227,255,43,0.1);
+  border:1px solid rgba(227,255,43,0.35);
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:0;
+  color:var(--fluor);
+  margin-bottom:20px;
 }
 
 .hacemos-card h3{
