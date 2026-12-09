@@ -346,6 +346,15 @@ a.btn-inicio::before{
     pointer-events:auto;
   }
 
+  header.scrolled .nav-center{
+    background:#fff;
+  }
+
+  header.scrolled .nav-center > a,
+  header.scrolled .nav-item{
+    border-bottom-color:rgba(17,17,19,0.1);
+  }
+
   .nav-center > a{
     width:100%;
     max-width:320px;
@@ -1135,6 +1144,192 @@ h1 .accent{
   }
 }
 
+/* ===== Metodología ===== */
+.metodologia{
+  background:var(--bg-soft);
+  padding: clamp(56px, 8vw, 96px) clamp(24px, 6vw, 72px);
+}
+
+.metodologia-inner{
+  width:100%;
+}
+
+.metodologia-top{
+  display:flex;
+  align-items:center;
+  gap:clamp(20px, 3vw, 36px);
+}
+
+.metodologia-head{
+  flex:1 1 50%;
+  text-align:left;
+}
+
+.metodologia-head h2{
+  font-size:clamp(1.8rem, 3.6vw, 3rem);
+  font-weight:700;
+  letter-spacing:-0.01em;
+  line-height:1.2;
+  color:var(--fg);
+}
+
+.metodologia-head p{
+  margin-top:20px;
+  font-size:clamp(1rem, 1.3vw, 1.15rem);
+  font-weight:400;
+  line-height:1.6;
+  color:var(--fg-muted);
+}
+
+.metodologia-head p strong{
+  color:var(--fg);
+  font-weight:700;
+}
+
+.metodologia-radial{
+  position:relative;
+  flex:1 1 50%;
+  width:100%;
+  max-width:560px;
+  aspect-ratio:1 / 1;
+}
+
+
+.radial-lines{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+}
+
+.radial-center{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  background:#2a2a2d;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:34px;
+  z-index:2;
+}
+
+.radial-center img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.radial-step{
+  position:absolute;
+  transform:translate(-50%, -50%);
+  z-index:3;
+}
+
+.radial-circle{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:#fff;
+  border:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px;
+  text-align:center;
+}
+
+.radial-icon-box{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  background:#fff;
+  margin-bottom:6px;
+}
+
+.radial-icon{
+  width:22px;
+  height:22px;
+  stroke:#2a2a2d;
+}
+
+.radial-num{
+  font-size:1.1rem;
+  font-weight:700;
+  color:#111113;
+  line-height:1;
+}
+
+.radial-label{
+  font-size:0.72rem;
+  font-weight:600;
+  color:#111113;
+  line-height:1.2;
+}
+
+@media (max-width: 860px){
+  .metodologia-top{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .metodologia-head{
+    max-width:none;
+  }
+
+  .metodologia-radial{
+    margin:0 auto;
+  }
+}
+
+@media (max-width: 600px){
+  .metodologia-radial{
+    max-width:300px;
+    margin:0 auto;
+  }
+
+  .radial-center{
+    width:84px;
+    height:84px;
+    padding:18px;
+  }
+
+  .radial-circle{
+    width:80px;
+    height:80px;
+    padding:6px;
+    gap:2px;
+  }
+
+  .radial-icon-box{
+    width:28px;
+    height:28px;
+    margin-bottom:3px;
+  }
+
+  .radial-icon{
+    width:14px;
+    height:14px;
+  }
+
+  .radial-num{
+    font-size:0.62rem;
+  }
+
+  .radial-label{
+    font-size:0.46rem;
+  }
+}
+
 /* ===== Casos de éxito ===== */
 .casos{
   padding: clamp(56px, 8vw, 96px) clamp(24px, 6vw, 72px);
@@ -1351,10 +1546,10 @@ h1 .accent{
   display:flex;
   flex-direction:column;
   gap:18px;
-  background:#2a2a2d;
+  background:#fff;
   padding:32px;
   border-radius:16px;
-  border:1px solid rgba(255,255,255,0.08);
+  border:1px solid var(--line);
 }
 
 .form-row{
@@ -1369,7 +1564,7 @@ h1 .accent{
   flex:1;
   font-size:13px;
   font-weight:600;
-  color:rgba(255,255,255,0.65);
+  color:var(--fg-muted);
 }
 
 .contacto-form input,
@@ -1377,9 +1572,9 @@ h1 .accent{
   font-family:inherit;
   font-size:15px;
   font-weight:400;
-  color:#fff;
-  background:rgba(255,255,255,0.06);
-  border:1px solid rgba(255,255,255,0.12);
+  color:var(--fg);
+  background:var(--bg-soft);
+  border:1px solid var(--line);
   border-radius:8px;
   padding:12px 14px;
   resize:vertical;
@@ -1394,7 +1589,7 @@ h1 .accent{
 
 .contacto-form input::placeholder,
 .contacto-form textarea::placeholder{
-  color:rgba(255,255,255,0.35);
+  color:var(--fg-muted);
 }
 
 .contacto-form button{
